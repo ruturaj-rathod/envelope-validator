@@ -6,7 +6,7 @@ from services.validate_envelope import validate_and_enrich
 
 router = APIRouter(
     prefix="/validate",
-    tags=["validate"],
+    tags=["envelope"],
 )
 
 

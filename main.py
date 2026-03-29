@@ -3,7 +3,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from core.config import settings
-from routes import validate, match
+from routes import validate, match, process
 
 app = FastAPI()
 
@@ -51,3 +51,4 @@ def read_root():
 
 app.include_router(validate.router, prefix=settings.API_PREFIX)
 app.include_router(match.router, prefix=settings.API_PREFIX)
+app.include_router(process.router, prefix=settings.API_PREFIX)

@@ -6,12 +6,12 @@ from services.match_envelope import match_and_enrich
 
 router = APIRouter(
     prefix="/match",
-    tags=["match"],
+    tags=["envelope"],
 )
 
 
 @router.post(
-    "/match",
+    "",
     response_model=Envelope,
     status_code=200,
     summary="Match commodity code via LLM when OCR confidence is low",
