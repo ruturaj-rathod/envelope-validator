@@ -1,6 +1,6 @@
 from datetime import date
 from pydantic import BaseModel, Field, model_validator, field_validator
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 
 class Tenant(BaseModel):
@@ -103,6 +103,14 @@ class AuditEntry(BaseModel):
     details: dict[str, Any] = {}
 
 
+class MatchResult(BaseModel):
+    matched_code: Optional[str] = None
+    match_confidence: float = Field(0.0, ge=0.0, le=1.0)
+    rationale: str = ""
+    fallback_used: bool = False
+    source: Literal["catalog_exact", "llm_match", "no_match"] = "no_match"
+
+
 class Envelope(BaseModel):
     envelope_id: str
     schema_version: str
@@ -110,7 +118,7 @@ class Envelope(BaseModel):
     document: DocumentMeta
     extraction: Extraction
     processing_instructions: ProcessingInstructions
-    validation_results: Optional[Any] = None
-    matching_results: Optional[Any] = None
+    validation_results: Optional[ValidationResult] = None
+    matching_results: Optional[MatchResult] = None
     decision: Optional[DecisionResult] = None
     audit: list[AuditEntry] = []
