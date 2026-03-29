@@ -11,3 +11,10 @@ dependencies = [
     "pydantic-settings>=2.13.1",
     "uvicorn>=0.42.0",
 ]
+
+[dependency-groups]
+dev = ["pytest>=9.0.2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
