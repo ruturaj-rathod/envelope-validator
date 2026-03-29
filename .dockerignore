@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[oc]
+*.egg-info
+build/
+dist/
+wheels/
+
+# Virtual environment (built inside Docker, not needed in context)
+.venv/
+
+# Secrets – use docker-compose env_file or runtime secrets instead
+.env
+
+# Git & IDE
+.git/
+.gitignore
+.pytest_cache/
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
